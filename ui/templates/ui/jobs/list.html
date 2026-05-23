@@ -1,0 +1,26 @@
+{% extends "ui/base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h2>Jobs</h2>
+<table class="card">
+  <thead><tr><th>#</th><th>Project</th><th>Playbook</th><th>Status</th><th>RC</th><th>Triggered</th><th>Started</th></tr></thead>
+  <tbody>
+    {% for job in jobs %}
+      <tr>
+        <td><a href="{% url 'ui-job-detail' job.id %}">{{ job.id }}</a></td>
+        <td>{{ job.project.name }}</td>
+        <td><code>{{ job.playbook }}</code></td>
+        <td><span class="pill pill-{{ job.status }}">{{ job.get_status_display }}</span></td>
+        <td>{{ job.return_code|default_if_none:"—" }}</td>
+        <td>{{ job.triggered_via }} / {{ job.triggered_by|default:"—" }}</td>
+        <td>{{ job.started_at|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" style="text-align:center; color:#888;">No jobs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if is_paginated %}
+  <p>Page {{ page_obj.number }} of {{ paginator.num_pages }}.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Ansible Controller{% endblock %}</title>
+  {% block head_extra %}{% endblock %}
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; margin: 0; color: #222; background: #f7f7f8; }
+    header { background: #1a1a2e; color: #fff; padding: 0.75rem 1.25rem; display: flex; gap: 1.5rem; align-items: center; }
+    header a { color: #fff; text-decoration: none; font-weight: 500; }
+    header a:hover { text-decoration: underline; }
+    header .spacer { flex: 1; }
+    main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; }
+    th { background: #fafafa; }
+    .pill { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.85em; }
+    .pill-pending  { background: #e6e6e6; color: #555; }
+    .pill-running  { background: #ffe9b3; color: #7a5500; }
+    .pill-success  { background: #cdebd1; color: #1d5b27; }
+    .pill-failed   { background: #f5c8c8; color: #8a1a1a; }
+    .pill-canceled { background: #ddd; color: #444; }
+    pre.log { background: #1e1e1e; color: #f0f0f0; padding: 1rem; overflow-x: auto; border-radius: 4px; }
+    .card { background: #fff; padding: 1rem 1.25rem; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); margin-bottom: 1rem; }
+    form .row { margin-bottom: 0.75rem; }
+    form label { display: block; font-weight: 500; margin-bottom: 0.2rem; }
+    form input[type=text], form select, form textarea { width: 100%; padding: 0.4rem; box-sizing: border-box; }
+    button { background: #1a1a2e; color: #fff; border: 0; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Ansible Controller</strong>
+    <a href="{% url 'ui-project-list' %}">Projects</a>
+    <a href="{% url 'ui-job-list' %}">Jobs</a>
+    <a href="/admin/">Admin</a>
+    <span class="spacer"></span>
+    {% if request.user.is_authenticated %}
+      <span>{{ request.user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+        <button type="submit" style="background:transparent; padding:0; cursor:pointer; text-decoration:underline">Logout</button>
+      </form>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

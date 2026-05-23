@@ -1,0 +1,18 @@
+{% extends "ui/base.html" %}
+{% block title %}Job #{{ job.id }}{% endblock %}
+{% block head_extra %}{% if not job.is_terminal %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+{% block content %}
+<h2>Job #{{ job.id }} <span class="pill pill-{{ job.status }}">{{ job.get_status_display }}</span></h2>
+<div class="card">
+  <p><strong>Project:</strong> <a href="{% url 'ui-project-detail' job.project.id %}">{{ job.project.name }}</a></p>
+  <p><strong>Playbook:</strong> <code>{{ job.playbook }}</code></p>
+  <p><strong>Inventory:</strong> {{ job.inventory.name }}</p>
+  <p><strong>Triggered:</strong> {{ job.triggered_via }} by {{ job.triggered_by|default:"—" }}</p>
+  <p><strong>Git SHA:</strong> <code>{{ job.git_sha|default:"—" }}</code></p>
+  <p><strong>Return code:</strong> {{ job.return_code|default_if_none:"—" }}</p>
+  <p><strong>Started:</strong> {{ job.started_at|default:"—" }} &nbsp; <strong>Finished:</strong> {{ job.finished_at|default:"—" }}</p>
+  {% if not job.is_terminal %}<p style="color:#7a5500">Auto-refreshing every 5 seconds…</p>{% endif %}
+</div>
+<h3>Output</h3>
+<pre class="log">{{ job.stdout|default:"(no output yet)" }}</pre>
+{% endblock %}

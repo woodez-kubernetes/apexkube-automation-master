@@ -1,0 +1,33 @@
+{% extends "ui/base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<h2>{{ project.name }}</h2>
+<div class="card">
+  <p><strong>Git:</strong> <code>{{ project.git_url }}</code> @ <code>{{ project.git_branch }}</code></p>
+  {% if project.playbook_dir %}<p><strong>Playbook dir:</strong> <code>{{ project.playbook_dir }}</code></p>{% endif %}
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Launch a playbook</h3>
+  {% if playbooks %}
+    <form method="post" action="{% url 'ui-job-launch' project.id %}">
+      {% csrf_token %}
+      <div class="row">
+        <label>Playbook</label>
+        <select name="playbook">
+          {% for pb in playbooks %}<option value="{{ pb }}">{{ pb }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="row">
+        <label>Inventory</label>
+        <select name="inventory_id">
+          {% for inv in inventories %}<option value="{{ inv.id }}">{{ inv.name }} ({{ inv.source_type }})</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit">Launch</button>
+    </form>
+  {% else %}
+    <p style="color:#888;">No playbooks discovered. Ensure the repository is reachable and contains <code>*.yml</code> files{% if project.playbook_dir %} under <code>{{ project.playbook_dir }}</code>{% endif %}.</p>
+  {% endif %}
+</div>
+{% endblock %}
