@@ -1,0 +1,13 @@
+{% extends "ui/base.html" %}
+{% block title %}New project{% endblock %}
+{% block content %}
+<h2>New project</h2>
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create</button>
+    <a href="{% url 'ui-project-list' %}" style="margin-left:0.75rem">Cancel</a>
+  </form>
+</div>
+{% endblock %}

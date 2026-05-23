@@ -1,0 +1,14 @@
+{% extends "ui/base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 380px; margin: 3rem auto;">
+  <h2>Sign in</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}<p style="color:#8a1a1a">Invalid username or password.</p>{% endif %}
+    <div class="row"><label>Username</label>{{ form.username }}</div>
+    <div class="row"><label>Password</label>{{ form.password }}</div>
+    <button type="submit">Sign in</button>
+  </form>
+</div>
+{% endblock %}

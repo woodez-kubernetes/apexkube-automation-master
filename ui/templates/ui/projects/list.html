@@ -1,0 +1,23 @@
+{% extends "ui/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+  <h2 style="margin:0">Projects</h2>
+  <a href="{% url 'ui-project-create' %}"><button type="button">+ New project</button></a>
+</div>
+<table class="card">
+  <thead><tr><th>Name</th><th>Git URL</th><th>Branch</th><th>Playbook dir</th></tr></thead>
+  <tbody>
+    {% for p in projects %}
+      <tr>
+        <td><a href="{% url 'ui-project-detail' p.id %}">{{ p.name }}</a></td>
+        <td><code>{{ p.git_url }}</code></td>
+        <td>{{ p.git_branch }}</td>
+        <td>{{ p.playbook_dir|default:"/" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" style="text-align:center; color:#888;">No projects yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
